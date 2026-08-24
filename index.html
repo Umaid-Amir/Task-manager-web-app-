@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+    <header class="app__header">
+      <div class="app__title">
+        <span class="app__mark">/&gt;</span>
+        <h1>TaskFlow</h1>
+      </div>
+      <p class="app__subtitle">A simple task manager built with HTML, CSS &amp; JavaScript</p>
+    </header>
+
+    <section class="stats" id="stats">
+      <div class="stat">
+        <span class="stat__value" id="statTotal">0</span>
+        <span class="stat__label">Total</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value" id="statActive">0</span>
+        <span class="stat__label">Active</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value" id="statDone">0</span>
+        <span class="stat__label">Completed</span>
+      </div>
+    </section>
+
+    <form id="taskForm" class="task-form">
+      <input
+        type="text"
+        id="taskInput"
+        class="task-form__input"
+        placeholder="What do you need to do?"
+        autocomplete="off"
+        required
+      />
+      <select id="priorityInput" class="task-form__select">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+      <button type="submit" class="task-form__btn">Add Task</button>
+    </form>
+
+    <div class="filters" id="filters">
+      <button class="filter-btn is-active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="active">Active</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+      <button class="filter-btn filter-btn--danger" id="clearCompletedBtn">Clear Completed</button>
+    </div>
+
+    <ul id="taskList" class="task-list">
+      <!-- Tasks are injected here by script.js -->
+    </ul>
+
+    <p id="emptyState" class="empty-state">No tasks yet — add one above to get started.</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
